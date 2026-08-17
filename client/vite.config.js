@@ -5,5 +5,13 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     port: 3000
+  },
+  esbuild: {
+    target: 'esnext'
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      target: 'esnext'
+    }
   }
 })
