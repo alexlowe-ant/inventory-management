@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -126,6 +127,51 @@ export default {
       status: 'ステータス',
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
+    },
+    submitted: {
+      title: '送信済み注文',
+      description: '補充発注タブから送信された補充注文',
+      empty: '送信済みの補充注文はまだありません。',
+      leadTime: 'リードタイム',
+      leadTimeDays: '{days}日',
+      submittedAt: '送信日',
+      budget: '予算'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '予算を設定し、需要予測に基づく補充推奨を確認します',
+    budget: '利用可能予算',
+    budgetHint: 'スライダーをドラッグするか値を入力してください',
+    recommendations: '推奨補充品目',
+    recommendationsHint: '需要ギャップとトレンドで順位付けし、予算を使い切るまで割り当てます',
+    noRecommendations: 'この予算に収まる品目はありません。予算を増やしてください。',
+    allStocked: 'すべての予測品目は予測需要まで在庫があります。',
+    itemsSelected: '{count}品目',
+    plannedSpend: '発注予定額',
+    remaining: '残額',
+    budgetUsed: '予算使用率',
+    placeOrder: '発注する',
+    placing: '発注中...',
+    orderPlaced: '注文 {number} を送信しました。{days}日後に納品予定です。',
+    orderFailed: '発注に失敗しました',
+    viewOrders: '注文で表示',
+    notRecommended: 'この予算外',
+    notRecommendedHint: '需要ギャップがあるが現在の予算では賄えない品目',
+    table: {
+      item: '品目',
+      sku: 'SKU',
+      trend: 'トレンド',
+      stock: '在庫',
+      forecast: '予測',
+      gap: 'ギャップ',
+      unitCost: '単価',
+      quantity: '発注数',
+      lineTotal: '小計',
+      leadTime: 'リードタイム',
+      coverage: '充足率'
     }
   },
 

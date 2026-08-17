@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -126,6 +127,51 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    submitted: {
+      title: 'Submitted Orders',
+      description: 'Restocking orders placed from the Restocking tab',
+      empty: 'No restocking orders have been submitted yet.',
+      leadTime: 'Lead Time',
+      leadTimeDays: '{days} days',
+      submittedAt: 'Submitted',
+      budget: 'Budget'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and get restock recommendations from the demand forecast',
+    budget: 'Available Budget',
+    budgetHint: 'Drag the slider or type a value',
+    recommendations: 'Recommended Restock',
+    recommendationsHint: 'Items are ranked by demand gap and trend, then filled greedily until the budget is spent',
+    noRecommendations: 'No items fit within this budget. Increase the budget to see recommendations.',
+    allStocked: 'All forecast items are stocked to their forecasted demand.',
+    itemsSelected: '{count} items',
+    plannedSpend: 'Planned Spend',
+    remaining: 'Remaining',
+    budgetUsed: 'Budget Used',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderPlaced: 'Order {number} placed. Expected delivery in {days} days.',
+    orderFailed: 'Failed to place order',
+    viewOrders: 'View in Orders',
+    notRecommended: 'Not in this budget',
+    notRecommendedHint: 'Items with a demand gap that the current budget cannot cover',
+    table: {
+      item: 'Item',
+      sku: 'SKU',
+      trend: 'Trend',
+      stock: 'On Hand',
+      forecast: 'Forecast',
+      gap: 'Gap',
+      unitCost: 'Unit Cost',
+      quantity: 'Order Qty',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time',
+      coverage: 'Coverage'
     }
   },
 

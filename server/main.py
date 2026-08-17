@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from datetime import datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 from pydantic import BaseModel
@@ -89,6 +90,10 @@ class DemandForecast(BaseModel):
     forecasted_demand: int
     trend: str
     period: str
+    # Restocking fields. Optional so older fixtures without them still validate.
+    unit_cost: Optional[float] = None
+    lead_time_days: Optional[int] = None
+    stock_on_hand: Optional[int] = None
 
 class BacklogItem(BaseModel):
     id: str
@@ -119,6 +124,32 @@ class CreatePurchaseOrderRequest(BaseModel):
     unit_cost: float
     expected_delivery_date: str
     notes: Optional[str] = None
+
+class RestockOrderItem(BaseModel):
+    sku: str
+    name: str
+    quantity: int
+    unit_cost: float
+    lead_time_days: int
+
+class CreateRestockOrderRequest(BaseModel):
+    budget: float
+    items: List[RestockOrderItem]
+
+class RestockOrder(BaseModel):
+    id: str
+    order_number: str
+    status: str
+    budget: float
+    total_value: float
+    items: List[RestockOrderItem]
+    # Longest lead time among the items; the whole order ships when the slowest item is ready.
+    lead_time_days: int
+    submitted_at: str
+    expected_delivery: str
+
+# Submitted restocking orders live here for the life of the process (no DB, same as all other data).
+restock_orders: List[dict] = []
 
 # API endpoints
 @app.get("/")
@@ -226,6 +257,40 @@ def get_category_spending():
 def get_recent_transactions():
     """Get recent transactions"""
     return recent_transactions
+
+@app.get("/api/restock-orders", response_model=List[RestockOrder])
+def get_restock_orders():
+    """List submitted restocking orders, newest first"""
+    return sorted(restock_orders, key=lambda o: o["submitted_at"], reverse=True)
+
+@app.post("/api/restock-orders", response_model=RestockOrder, status_code=201)
+def create_restock_order(request: CreateRestockOrderRequest):
+    """Submit a restocking order built from demand-forecast recommendations"""
+    if not request.items:
+        raise HTTPException(status_code=422, detail="Order must contain at least one item")
+    if any(item.quantity <= 0 for item in request.items):
+        raise HTTPException(status_code=422, detail="Item quantities must be positive")
+
+    total_value = round(sum(item.quantity * item.unit_cost for item in request.items), 2)
+    # Small float slack so a client that filled the budget to the cent is not rejected on rounding.
+    if total_value > request.budget + 0.01:
+        raise HTTPException(status_code=422, detail="Order total exceeds budget")
+
+    now = datetime.now()
+    lead_time = max(item.lead_time_days for item in request.items)
+    order = {
+        "id": str(len(restock_orders) + 1),
+        "order_number": f"RST-{now.year}-{len(restock_orders) + 1:04d}",
+        "status": "Submitted",
+        "budget": request.budget,
+        "total_value": total_value,
+        "items": [item.model_dump() for item in request.items],
+        "lead_time_days": lead_time,
+        "submitted_at": now.isoformat(timespec="seconds"),
+        "expected_delivery": (now + timedelta(days=lead_time)).isoformat(timespec="seconds"),
+    }
+    restock_orders.append(order)
+    return order
 
 @app.get("/api/reports/quarterly")
 def get_quarterly_reports():

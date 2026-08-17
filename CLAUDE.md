@@ -54,6 +54,7 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET|POST /api/restock-orders` - Restocking orders (in-memory list; POST validates total <= budget, lead time = max item lead time)
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
@@ -61,6 +62,7 @@ npm install && npm run dev
 3. Update Pydantic models when changing JSON data structure
 4. Inventory filters don't support month (no time dimension)
 5. Revenue goals: $800K/month single, $9.6M YTD all months
+6. Restocking recommendations are computed client-side in `Restocking.vue` from `/api/demand` (`unit_cost`, `lead_time_days`, `stock_on_hand`)
 
 ## File Locations
 - Views: `client/src/views/*.vue`
@@ -74,3 +76,6 @@ npm install && npm run dev
 - Status: green/blue/yellow/red
 - Charts: Custom SVG, CSS Grid for layouts
 - No emojis in UI
+
+## Code Style
+- Always document non-obvious logic changes with comments (explain the *why*, not the *what*)
